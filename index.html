@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paragraph Adder</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+        }
+        #container {
+            margin-top: 20px;
+            padding: 10px;
+            border: 2px solid #444;
+            min-height: 50px;
+            width: 300px;
+        }
+        button {
+            margin-right: 10px;
+            padding: 8px 14px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <button id="addBtn">Add Paragraph</button>
+    <button id="removeBtn">Remove Last Paragraph</button>
+
+    <div id="container"></div>
+
+    <script>
+        const container = document.getElementById("container");
+        const addBtn = document.getElementById("addBtn");
+        const removeBtn = document.getElementById("removeBtn");
+
+        addBtn.addEventListener("click", function () {
+            const p = document.createElement("p");     
+            p.textContent = "This is a new paragraph."; 
+            container.appendChild(p);                 
+        });
+
+        removeBtn.addEventListener("click", function () {
+            const lastParagraph = container.lastElementChild; 
+            if (lastParagraph) {
+                container.removeChild(lastParagraph);         
+            }
+        });
+    </script>
+
+</body>
+</html>
